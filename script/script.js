@@ -1,6 +1,22 @@
+function pronounceWord(word) {
+  const utterance = new SpeechSynthesisUtterance(word);
+  utterance.lang = "en-EN"; // English
+  window.speechSynthesis.speak(utterance);
+}
+
 const createElement = (arr) => {
   let htmlElement = arr.map((el) => `<span class="btn">${el}</span>`);
   return htmlElement.join(" ");
+}
+
+const handleSpinner = (status) => {
+  if (status === true) {
+    document.getElementById('spinner').classList.remove('hidden');
+    document.getElementById('word-container').classList.add('hidden');
+  } else {
+    document.getElementById('spinner').classList.add('hidden');
+    document.getElementById('word-container').classList.remove('hidden');
+  }
 }
 
 const loadLevel = async () => {
@@ -44,6 +60,7 @@ const removeActive = () => {
 }
 
 const loadLevelWord = async (id) => {
+  handleSpinner(true);
   let url = `https://openapi.programming-hero.com/api/level/${id}`;
   fetch(url)
     .then(res => res.json())
@@ -67,6 +84,7 @@ const displayLevelWord = (levelWords) => {
       <h2 class="text-xl md:text-3xl font-bold">নেক্সট Lesson এ যান</h2>
     </section>
     `;
+    handleSpinner(false);
     return;
   }
 
@@ -74,17 +92,18 @@ const displayLevelWord = (levelWords) => {
     let card = document.createElement('div');
     card.innerHTML = `
     <div class="bg-white p-6 lg:p-10 text-center space-y-4">
-      <h2 class="text-2xl font-bold">${levelWord.word ? levelWord.word : "শব্দ পাওয়া যায় নি"}</h2>
-      <p class="font-semibold text-sm md:text-base">Meaning / Pronunciation</p>
-      <div class="text-base sm:text-xl font-bold text-gray-600">"${levelWord.meaning ? levelWord.meaning : "অর্থ পাওয়া যায় নি"} / ${levelWord.pronunciation ? levelWord.pronunciation : "উচ্চারণ পাওয়া যায় নি"}"</div>
-
-      <div class="text-start flex justify-between items-center mt-9">
-        <button class="btn bg-[#1A91FF10] hover:bg-[#1A91FF]" onclick="loadWordDetails(${levelWord.id})"><i class="fas fa-info-circle"></i></button>
-        <button class="btn bg-[#1A91FF10] hover:bg-[#1A91FF]"><i class="fas fa-microphone-alt"></i></button>
-      </div>
+    <h2 class="text-2xl font-bold">${levelWord.word ? levelWord.word : "শব্দ পাওয়া যায় নি"}</h2>
+    <p class="font-semibold text-sm md:text-base">Meaning / Pronunciation</p>
+    <div class="text-base sm:text-xl font-bold text-gray-600">"${levelWord.meaning ? levelWord.meaning : "অর্থ পাওয়া যায় নি"} / ${levelWord.pronunciation ? levelWord.pronunciation : "উচ্চারণ পাওয়া যায় নি"}"</div>
+    
+    <div class="text-start flex justify-between items-center mt-9">
+    <button class="btn bg-[#1A91FF10] hover:bg-[#1A91FF]" onclick="loadWordDetails(${levelWord.id})"><i class="fas fa-info-circle"></i></button>
+    <button onclick="pronounceWord('${levelWord.word}')" class="btn bg-[#1A91FF10] hover:bg-[#1A91FF]"><i class="fas fa-microphone-alt"></i></button>
+    </div>
     </div>
     `;
     wordContainer.append(card)
+    handleSpinner(false);
   })
 }
 
