@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Title and logo -->
+  <title>English Janala | Best platform for learning English</title>
+  <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon">
+  <!-- Font awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Daisy + Tailwind -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- Google fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+
+  <!-- StyleSheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header class="mx-auto bg-base-100 shadow max-w-7xl px-2">
+    <div class="navbar mx-auto">
+      <div class="navbar-start space-x-2">
+        <div class="dropdown">
+          <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+            </svg>
+          </div>
+          <ul tabindex="-1" class="menu menu-sm dropdown-content rounded-box z-1 mt-3 w-52 p-2">
+            <button class="btn rounded-none"><i class="fa-solid fa-circle-question"></i> FAQ</button>
+            <button class="btn rounded-none"><i class="fa-solid fas fa-book-open"></i> Learn</button>
+            <button class="btn rounded-none"><i class="fa-solid fa-arrow-right-from-bracket"></i>
+              Logout</button>
+          </ul>
+        </div>
+        <a href="" class="flex items-center space-x-1">
+          <span class="text-xl font-bold">English</span>
+          <img src="assets/logo.png" alt="">
+          <span class="font-bangla text-xl font-medium">জানালা</span>
+        </a>
+      </div>
+      <div class="navbar-end hidden lg:flex">
+        <ul class="menu menu-horizontal px-1 flex items-center space-x-4">
+          <button class="btn btn-outline btn-primary"><i class="fa-solid fa-circle-question"></i> FAQ</button>
+          <button class="btn btn-outline btn-primary"><i class="fa-solid fas fa-book-open"></i> Learn</button>
+          <button class="btn btn-outline btn-primary"><i class="fa-solid fa-arrow-right-from-bracket"></i>
+            Logout</button>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <section
+    class="flex items-center flex-col-reverse md:flex-col lg:flex-row justify-between gap-8 w-11/12 max-w-7xl mx-auto py-10 md:px-0 px-3">
+    <div class="content space-y-4 max-w-full sm:max-w-3xl">
+      <h1 class="text-xl md:text-2xl lg:text-4xl font-bold"><span class="text-sky-400">English</span> is Easy!!</h1>
+      <p class="font-bangla md:text-2xl text-xl">আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা আপনার
+        দক্ষতা বাড়াতে চান, আমাদের Interactive
+        Lessons আপনাকে নিয়ে যাবে অন্য একটি Level এ</p>
+      <form action="">
+        <div class="card w-full max-w-sm">
+          <fieldset class="fieldset space-y-2">
+            <input type="text" class="input w-full" placeholder="Enter Your Name" />
+            <input type="password" class="input w-full" placeholder="Password" value="32109329" />
+            <button class="btn btn-primary mt-4 w-[40%]">Login</button>
+          </fieldset>
+        </div>
+      </form>
+    </div>
+    <div class="image">
+      <img src="assets/hero-student.png" alt="">
+    </div>
+  </section>
+
+  <section class="py-8 text-center">
+    <h1 class="text-xl md:text-2xl lg:text-4xl font-bold mb-7"><span class="text-sky-400">Let's </span> Learn
+      Vocabularies
+    </h1>
+  </section>
+
+  <section id="level-container" class="flex justify-center items-center gap-4 flex-wrap">
+  </section>
+
+  <section class="flex items-center justify-center my-10">
+    <div class="join">
+      <div>
+        <label class="input validator join-item">
+          <input id="searchInput" type="text" placeholder="Search Vocabularies" required />
+        </label>
+      </div>
+      <button id="searchBtn" class="btn btn-primary join-item">Search</button>
+    </div>
+  </section>
+
+  <section id="word-container"
+    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 p-6 lg:p-10 max-w-7xl bg-[#F8F8F8] rounded-xl mx-auto my-10 gap-4">
+
+    <section class="font-bangla col-span-full p-5 text-center space-y-3">
+      <p>আপনি এখনো কোন Lesson Select করেন নি</p>
+      <h2 class="text-xl md:text-3xl font-bold">একটি Lesson Select করুন।</h2>
+    </section>
+  </section>
+
+  <!-- Open the modal using ID.showModal() method -->
+  <!-- <button class="btn">open modal</button> -->
+  <dialog id="word_modal" class="modal modal-bottom sm:modal-middle">
+    <div class="modal-box">
+      <div id="details-container" class="space-y-5">
+
+      </div>
+      <div class="modal-action flex justify-start">
+        <form method="dialog">
+          <!-- if there is a button in form, it will close the modal -->
+          <button class="btn btn-primary">Complete Learning</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script/script.js"></script>
+  <!-- <script src="script/test.js"></script> -->
+</body>
+
+</html>
